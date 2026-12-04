@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Jetstream Personnel Consulting: Concept</title>
+<style>
+@font-face{font-family:'Archivo';src:url(fonts/archivo-var.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--navy:#0f2339;--navy-d:#091827;--green:#3d9a47;--green-l:#6fc47a;--paper:#f3f6f4;--ink:#0b1623;--mute:#5d6b78;--sans:'Archivo',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto}
+body{font-family:var(--sans);color:var(--ink);background:#fff;font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img,video{display:block;max-width:100%}
+.wrap{max-width:1320px;margin:0 auto;padding:0 48px}
+.cond{font-stretch:68%;font-weight:800;letter-spacing:.005em;line-height:.92}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:80;background:#fff;border-bottom:1px solid #e3e8e5;transition:box-shadow .3s}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:82px;transition:height .3s}
+.nav.sm .wrap{height:64px}.nav.sm{box-shadow:0 6px 24px rgba(15,35,57,.08)}
+.nav img{height:44px;width:auto;transition:height .3s}.nav.sm img{height:36px}
+.nav ul{display:flex;gap:34px;list-style:none;font-weight:600;font-size:15px}
+.nav ul a{position:relative;padding:4px 0}
+.nav ul a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--green);transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.nav ul a:hover::after{transform:scaleX(1)}
+.tel{font-weight:700;color:var(--navy);font-size:15px}
+.btn{position:relative;overflow:hidden;display:inline-block;padding:16px 30px;font-weight:700;font-size:16px;border:2px solid #fff;color:#fff;transition:background .25s,color .25s,transform .15s}
+.btn::before{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-20deg);transition:left .7s}
+.btn:hover::before{left:130%}
+.btn:hover{background:#fff;color:var(--navy)}
+.btn:active{transform:scale(.97)}
+.btn.fill{background:var(--green);border-color:var(--green)}
+.btn.fill:hover{background:#fff;color:var(--green);border-color:#fff}
+.btn.navy{background:var(--navy);border-color:var(--navy)}
+.btn.navy:hover{background:#fff;color:var(--navy)}
+
+/* hero */
+.hero{position:relative;height:100vh;min-height:700px;background:var(--navy-d);color:#fff;overflow:hidden;display:flex;align-items:flex-end;padding:0 0 10vh}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.85) contrast(1.05)}
+.hero::before{content:"";position:absolute;inset:0;background:var(--navy);opacity:.42;z-index:1;mix-blend-mode:multiply}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(9,24,39,.88) 0,rgba(9,24,39,.5) 46%,rgba(9,24,39,0) 78%),linear-gradient(0deg,rgba(9,24,39,.6),rgba(9,24,39,0) 42%)}
+.swoosh{position:absolute;left:0;top:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.swoosh path{fill:none;stroke-linecap:round}
+.sw1{stroke:var(--green-l);stroke-width:5;stroke-dasharray:2400;stroke-dashoffset:2400;animation:draw 2.4s .5s cubic-bezier(.5,.1,.2,1) forwards}
+.sw2{stroke:rgba(255,255,255,.75);stroke-width:2;stroke-dasharray:2400;stroke-dashoffset:2400;animation:draw 2.8s .8s cubic-bezier(.5,.1,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hero .wrap{position:relative;z-index:3;width:100%}
+h1{font-size:clamp(70px,11.6vw,196px)}
+.ln{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
+.ln>span{display:block;transform:translateY(112%);animation:rise 1.1s cubic-bezier(.2,1.1,.3,1) forwards}
+.ln:nth-child(2)>span{animation-delay:.12s}.ln:nth-child(3)>span{animation-delay:.24s}
+@keyframes rise{to{transform:none}}
+.ln b{font-weight:800;position:relative}
+.ln b::after{content:"";position:absolute;left:0;right:0;bottom:.02em;height:.07em;background:var(--green);transform:scaleX(0);transform-origin:left;animation:ul 1s 1.3s cubic-bezier(.6,.1,.2,1) forwards}
+@keyframes ul{to{transform:scaleX(1)}}
+.lede{max-width:600px;margin-top:34px;font-size:21px;opacity:0;animation:fade .9s 1.2s forwards}
+.cta{display:flex;gap:16px;margin-top:30px;opacity:0;animation:fade .9s 1.4s forwards;flex-wrap:wrap}
+@keyframes fade{to{opacity:1}}
+.pin-note{position:absolute;right:48px;bottom:10vh;z-index:3;color:#fff;font-size:14px;opacity:.85;writing-mode:vertical-rl}
+
+/* facts */
+.facts{background:var(--navy);color:#fff}
+.facts .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+.fact{padding:60px 0 54px;border-left:1px solid #26405a;padding-left:36px}
+.fact:first-child{border-left:0;padding-left:0}
+.fact .n{font-size:clamp(70px,9vw,140px);color:#fff}
+.fact .n i{font-style:normal;color:var(--green-l)}
+.fact p{color:#a9bccd;font-size:17px;margin-top:10px;max-width:290px}
+
+/* statement scrub */
+.say{background:var(--paper);height:300vh;position:relative}
+.say .pin{position:sticky;top:0;height:100vh;display:flex;align-items:center}
+.say p{font-size:clamp(40px,5.6vw,92px);max-width:1180px;margin:0 auto;padding:0 48px}
+.say .w{color:#c3ccd2;transition:color .2s}
+.say .w.on{color:var(--navy)}
+.say .w.g.on{color:var(--green)}
+
+/* services rail */
+.rail{position:relative;height:400vh;background:var(--navy);color:#fff}
+.rail .pin{position:sticky;top:64px;height:calc(100vh - 64px);overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding-bottom:44px}
+.rail h2{font-size:clamp(40px,4.6vw,68px);padding:0 48px;max-width:1320px;margin:0 auto 4vh;width:100%}
+.rail .track{display:flex;gap:30px;padding:0 48px;will-change:transform;width:max-content}
+.card{flex:0 0 min(470px,80vw);background:#fff;color:var(--ink);display:flex;flex-direction:column;min-height:min(520px,62vh)}
+.card .ph{height:190px;overflow:hidden;background:var(--navy-d)}
+.card .ph img,.card .ph video{width:100%;height:100%;object-fit:cover}
+.card .in{padding:26px 30px 30px;display:flex;flex-direction:column;flex:1}
+.card h3{font-size:clamp(38px,3.6vw,52px);color:var(--navy);margin-bottom:12px}
+.card p{font-size:16.5px;color:#3b4855}
+.card ul{list-style:none;margin-top:16px;font-weight:600;font-size:15.5px}
+.card li{padding:5px 0 5px 22px;position:relative}
+.card li::before{content:"";position:absolute;left:0;top:14px;width:12px;height:3px;background:var(--green)}
+.card.g{background:var(--green);color:#fff}.card.g h3{color:#fff}.card.g p{color:#eaf6ec}.card.g li::before{background:#fff}
+.prog{position:absolute;left:48px;right:48px;bottom:22px;height:3px;background:#27415c;max-width:1224px;margin:0 auto}
+.prog i{display:block;height:100%;width:0;background:var(--green-l)}
+
+/* video mask */
+.mask{position:relative;height:260vh;background:#fff}
+.mask .pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#fff}
+.mask .box{position:relative;width:34vw;height:44vh;overflow:hidden;will-change:width,height}
+.mask video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mask .box::after{content:"";position:absolute;inset:0;background:var(--navy);opacity:.35}
+.mask .cap{position:absolute;z-index:3;left:0;right:0;bottom:11vh;text-align:center;color:#fff;font-size:clamp(34px,5vw,80px);opacity:0;padding:0 48px}
+
+/* why */
+.why{background:#fff;padding:130px 0}
+.why .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:90px}
+.why h2{font-size:clamp(54px,6.6vw,104px);color:var(--navy)}
+.why .guar{margin-top:34px;font-size:20px;max-width:480px;color:#3b4855}
+.why .btn{margin-top:34px}
+.why ul{list-style:none}
+.why li{padding:26px 0;border-bottom:1px solid #dbe2de;font-size:clamp(24px,2.4vw,34px);font-weight:700;font-stretch:85%;color:var(--navy);position:relative;overflow:hidden}
+.why li::after{content:"";position:absolute;left:0;bottom:-1px;height:3px;width:100%;background:var(--green);transform:scaleX(0);transform-origin:left;transition:transform 1s cubic-bezier(.6,.1,.2,1) .15s}
+.why li.in::after{transform:scaleX(1)}
+
+/* industries */
+.ind{background:var(--paper);padding:56px 0;overflow:hidden}
+.ind .row{display:flex;gap:64px;width:max-content;animation:slide 38s linear infinite}
+.ind span{font-size:clamp(40px,5vw,76px);font-weight:800;font-stretch:68%;color:var(--navy);white-space:nowrap}
+.ind span.o{color:transparent;-webkit-text-stroke:2px var(--navy)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* team */
+.people{padding:130px 0;background:#fff}
+.people h2{font-size:clamp(50px,6.4vw,100px);margin-bottom:70px;max-width:980px;color:var(--navy)}
+.pp{display:grid;grid-template-columns:repeat(3,1fr);gap:44px}
+.pc .im{height:420px;overflow:hidden;background:#e9eeeb}
+.pc img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;transform:scale(1.08);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.pc:hover img{transform:scale(1)}
+.pc h3{font-size:34px;font-weight:800;font-stretch:80%;line-height:1;margin-top:22px;color:var(--navy)}
+.pc .r{color:var(--green);font-weight:700;margin:8px 0 12px}
+.pc p{font-size:16px;color:#3b4855}
+.pc a.m{display:inline-block;margin-top:14px;font-weight:700;color:var(--navy);border-bottom:2px solid var(--green);font-size:15px}
+
+/* quote */
+.quote{background:var(--navy);color:#fff;padding:120px 0}
+.quote blockquote{font-size:clamp(34px,4.4vw,70px);max-width:1180px;font-stretch:78%;font-weight:700;line-height:1.05}
+.quote cite{display:block;margin-top:30px;font-style:normal;color:#a9bccd;font-size:17px}
+
+/* roles */
+.roles{background:var(--paper);padding:110px 0}
+.roles .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:80px;align-items:center}
+.roles h2{font-size:clamp(46px,5.4vw,84px);color:var(--navy)}
+.roles p{margin-top:24px;max-width:560px;color:#3b4855}
+.roles .btn{margin-top:30px}
+.steps a{display:flex;justify-content:space-between;gap:20px;padding:22px 0;border-bottom:1px solid #d3dbd7;font-weight:700;font-size:21px;color:var(--navy);transition:padding .3s,color .3s}
+.steps a:hover{padding-left:14px;color:var(--green)}
+.steps a span{color:var(--mute);font-weight:500;font-size:16px}
+
+/* contact */
+.contact{background:var(--navy-d);color:#fff;padding:120px 0 70px;position:relative;overflow:hidden}
+.contact .grid{display:grid;grid-template-columns:1.2fr 1fr;gap:80px;align-items:end;position:relative;z-index:2}
+.contact h2{font-size:clamp(60px,9vw,150px)}
+.contact h2 em{font-style:normal;color:var(--green-l)}
+.contact dl{display:grid;grid-template-columns:110px 1fr;gap:14px 20px;font-size:18px}
+.contact dt{color:#9db1c3}
+.contact .btn{margin-top:34px}
+.contact svg{position:absolute;right:-4%;top:-10%;width:70%;opacity:.22;z-index:1}
+footer{background:var(--navy-d);color:#7e93a6;font-size:13px;padding:0 0 90px}
+footer .wrap{border-top:1px solid #1d3248;padding-top:24px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer img{height:30px;margin-bottom:10px}
+.note{position:fixed;left:0;right:0;bottom:0;z-index:90;background:#fff;color:var(--ink);text-align:center;font-size:12px;padding:8px 12px;border-top:1px solid #e3e8e5}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (max-width:900px){
+ .wrap{padding:0 22px}.nav ul{display:none}.nav .wrap{height:64px}.nav img{height:32px}
+ .hero{padding-bottom:13vh}.pin-note{display:none}
+ .facts .wrap{grid-template-columns:1fr}.fact{border-left:0;border-top:1px solid #26405a;padding:34px 0 30px}.fact:first-child{border-top:0}
+ .say{height:auto;padding:80px 0}.say .pin{position:static;height:auto}.say p{padding:0 22px}.say .w{color:var(--navy)}.say .w.g{color:var(--green)}
+ .rail{height:auto;padding:80px 0}.rail .pin{position:static;height:auto;overflow:visible}.rail h2{padding:0 22px}
+ .rail .track{flex-direction:column;width:auto;padding:0 22px;transform:none!important}.card{flex:none;width:100%;min-height:0}.prog{display:none}
+ .mask{height:auto}.mask .pin{position:relative;height:70vh}.mask .box{width:100%!important;height:100%!important}.mask .cap{opacity:1!important}
+ .why,.people,.contact,.roles,.quote{padding:80px 0}
+ .why .wrap,.pp,.contact .grid,.roles .wrap{grid-template-columns:1fr;gap:50px}
+ .pc .im{height:380px}
+ .contact dl{grid-template-columns:90px 1fr}.contact dd,.pc a.m{overflow-wrap:anywhere}.contact h2{font-size:clamp(44px,13vw,150px)}
+}
+@media (prefers-reduced-motion:reduce){.ln>span,.lede,.cta{animation:none;transform:none;opacity:1}.ln b::after{animation:none;transform:none}.rv{opacity:1;transform:none}.sw1,.sw2{animation:none;stroke-dashoffset:0}.ind .row{animation:none}.say .w{color:var(--navy)}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav"><div class="wrap">
+  <a href="#top"><img src="img/logo.png" alt="Jetstream Personnel Consulting"></a>
+  <ul><li><a href="#employers">Employers</a></li><li><a href="#why">Why Jetstream</a></li><li><a href="#team">Our team</a></li><li><a href="#jobs">Job seekers</a></li><li><a href="#contact">Contact</a></li></ul>
+  <a class="tel" href="tel:+17808085736">780 808 5736</a>
+</div></header>
+
+<section class="hero" id="top">
+  <video id="hv" autoplay muted loop playsinline preload="auto" poster="img/hero-poster.jpg"><source src="img/hero.mp4" type="video/mp4"></video>
+  <svg class="swoosh" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true">
+    <path class="sw1" d="M640 900 C 980 880, 1240 760, 1380 520 S 1560 150, 1650 60"/>
+    <path class="sw2" d="M760 900 C 1080 890, 1330 790, 1450 590 S 1590 250, 1650 140"/>
+  </svg>
+  <div class="wrap">
+    <h1 class="cond"><span class="ln"><span>Take the</span></span><span class="ln"><span><b>headache</b></span></span><span class="ln"><span>out of hiring</span></span></h1>
+    <p class="lede">A hiring and recruitment agency in Lloydminster, serving Western Canada for over 15 years.</p>
+    <div class="cta"><a class="btn fill" href="#contact">Hire talent</a><a class="btn" href="#jobs">Get hired</a></div>
+  </div>
+  <div class="pin-note">Lloydminster · Alberta and Saskatchewan</div>
+</section>
+
+<section class="facts"><div class="wrap">
+  <div class="fact rv"><div class="n cond"><span data-to="15" data-from="0">15</span><i>+</i></div><p>Years serving Western Canada</p></div>
+  <div class="fact rv"><div class="n cond"><span data-to="3" data-from="0">3</span><i> mo</i></div><p>Guarantee on permanent hires</p></div>
+  <div class="fact rv"><div class="n cond"><i>$</i><span data-to="0" data-from="9">0</span></div><p>For a free, no obligation quote</p></div>
+</div></section>
+
+<section class="say" id="say"><div class="pin"><p class="cond" id="stmt"></p></div></section>
+
+<section class="rail" id="employers"><div class="pin">
+  <h2 class="cond">Staffing that fits the way you work</h2>
+  <div class="track" id="track">
+    <article class="card g"><div class="ph"><img src="img/team.jpg" alt="" style="object-position:50% 30%"></div><div class="in"><h3 class="cond">Permanent staffing</h3>
+      <p>Full-scope recruiters who coordinate the entire recruitment and selection process.</p>
+      <ul><li>Advertising and sourcing</li><li>Screening and interviews</li><li>Reference checks and offer</li></ul></div></article>
+    <article class="card"><div class="ph"><img src="img/energy.jpg" alt=""></div><div class="in"><h3 class="cond">Temporary staffing</h3>
+      <p>We are constantly recruiting and we know who is available for placement. Fill everything from days to months to years, with the option of going permanent.</p>
+      <ul><li>Payroll, ROE and T4 handled</li><li>Temp-to-perm program</li></ul></div></article>
+    <article class="card"><div class="ph"><img src="img/wheat-poster.jpg" alt=""></div><div class="in"><h3 class="cond">Resume services</h3>
+      <p>Experts who see hundreds of resumes every week will craft and recreate your resume so you stand out and get hired.</p>
+      <ul><li>Resume production</li><li>Job-seeking development</li></ul></div></article>
+    <article class="card"><div class="ph"><img src="img/hero-poster.jpg" alt="" style="object-position:20% 40%"></div><div class="in"><h3 class="cond">Document production</h3>
+      <p>Resume, project and document production from the same team that places your people.</p>
+      <ul><li>Confidential minute taking</li><li>Transcription</li></ul></div></article>
+  </div>
+  <div class="prog"><i id="prog"></i></div>
+</div></section>
+
+<section class="mask" id="mask"><div class="pin">
+  <div class="box" id="box"><video id="mv" autoplay muted loop playsinline preload="auto" poster="img/wheat-poster.jpg" src="img/wheat.mp4"></video></div>
+  <div class="cap cond" id="cap">Jetstream delivers, often on very short notice</div>
+</div></section>
+
+<section class="why" id="why"><div class="wrap">
+  <div>
+    <h2 class="cond rv">Jetstream makes hiring easy</h2>
+    <p class="guar rv">We are also happy to provide a 3-month guarantee on permanent hires and a free, no obligation quote for your business.</p>
+    <a class="btn navy rv" href="#contact">Let's chat</a>
+  </div>
+  <ul id="benefits">
+    <li>High quality candidates</li><li>Quick and qualified hires</li><li>Cost savings in the short and long term</li><li>Expertise in recruiting and knowledge of the market</li><li>Confidentiality</li><li>Services tailored to your needs</li>
+  </ul>
+</div></section>
+
+<section class="ind"><div class="row">
+  <span>Education</span><span class="o">Healthcare</span><span>Administration</span><span class="o">Agriculture</span><span>Automotive and trucking</span><span class="o">Energy</span>
+  <span>Education</span><span class="o">Healthcare</span><span>Administration</span><span class="o">Agriculture</span><span>Automotive and trucking</span><span class="o">Energy</span>
+</div></section>
+
+<section class="people" id="team"><div class="wrap">
+  <h2 class="cond rv">Meet the team</h2>
+  <div class="pp">
+    <article class="pc rv"><div class="im"><img src="img/bev.jpg" alt="Bev Josuttes-Harland"></div>
+      <h3>Bev Josuttes-Harland</h3><div class="r">Owner and President</div>
+      <p>Works with clients in the public and private sectors across education, healthcare, administration, agriculture, automotive and trucking, and energy. An educator, HR consultant and coach with a Master's in Administration.</p>
+      <a class="m" href="mailto:bev@jetstreampersonnel.com">bev@jetstreampersonnel.com</a></article>
+    <article class="pc rv"><div class="im"><img src="img/tj.jpg" alt="TJ O'Donnell"></div>
+      <h3>TJ O'Donnell</h3><div class="r">HR and Marketing Manager</div>
+      <p>Leads Jetstream's digital marketing strategy and works with a wide range of clients. A Bachelor of Commerce in marketing, with experience in government, tourism, economic development, technology and HR.</p>
+      <a class="m" href="mailto:tj.odonnell@jetstreampersonnel.com">tj.odonnell@jetstreampersonnel.com</a></article>
+    <article class="pc rv"><div class="im"><img src="img/logan.jpg" alt="Logan Harland"></div>
+      <h3>Logan Harland</h3><div class="r">HR Consultant</div>
+      <p>A psychology degree, working toward a Master's in counselling psychology, with extensive HR consulting experience alongside social work and counselling. Grew up on a farm near Frenchman Butte.</p>
+      <a class="m" href="mailto:logan.harland@jetstreampersonnel.com">logan.harland@jetstreampersonnel.com</a></article>
+  </div>
+</div></section>
+
+<section class="quote"><div class="wrap">
+  <blockquote class="rv">"Every time we are needing a great employee Jetstream delivers, and sometimes that delivery is required on very short notice. Our business is better because of your services."</blockquote>
+  <cite class="rv">Cameron Kay, Agland</cite>
+</div></section>
+
+<section class="roles" id="jobs"><div class="wrap">
+  <div>
+    <h2 class="cond rv">Your next job starts with us</h2>
+    <p class="rv">Click a job on the current listings, then Apply to Job. Or email your resume and references to Bev and call 780-808-5736 with any questions.</p>
+    <a class="btn navy rv" href="https://jetstreampersonnel.com/apply-now/">See current job listings</a>
+  </div>
+  <div class="steps rv">
+    <a href="https://jetstreampersonnel.com/apply-now/">Current job listings <span>Apply now</span></a>
+    <a href="https://jetstreampersonnel.com/heres-how-to-apply/">Here's how to apply <span>Step by step</span></a>
+    <a href="https://jetstreampersonnel.com/resume-services/">Resume services <span>Stand out</span></a>
+  </div>
+</div></section>
+
+<section class="contact" id="contact">
+  <svg viewBox="0 0 1000 400" aria-hidden="true"><path d="M0 380 C 250 370, 560 300, 760 170 S 940 40, 1000 0" fill="none" stroke="#6fc47a" stroke-width="6" stroke-linecap="round"/></svg>
+  <div class="wrap"><div class="grid">
+    <h2 class="cond rv">Let's fill your <em>open</em> searches</h2>
+    <div class="rv">
+      <dl>
+        <dt>Call</dt><dd>780 808 5736</dd>
+        <dt>Bev</dt><dd>bev@jetstreampersonnel.com</dd>
+        <dt>TJ</dt><dd>tj.odonnell@jetstreampersonnel.com</dd>
+        <dt>Logan</dt><dd>logan.harland@jetstreampersonnel.com</dd>
+        <dt>Office</dt><dd>Lloydminster, Alberta and Saskatchewan</dd>
+      </dl>
+      <a class="btn fill" href="mailto:bev@jetstreampersonnel.com">Get a free quote</a>
+    </div>
+  </div></div>
+</section>
+<footer><div class="wrap"><span>Jetstream Personnel Consulting, serving Western Canada for over 15 years</span><span>Concept prepared by Noticeable, built from Jetstream's own words and photos</span></div></footer>
+<div class="note">Concept for discussion. Copy and team photos are from jetstreampersonnel.com; footage is stock.</div>
+
+<script>
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches, MOB=()=>innerWidth<=900;
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('sm',scrollY>60),{passive:true});
+
+/* reveal + count-up */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');
+ const n=e.target.querySelector('[data-to]');
+ if(n&&!n.dataset.done){n.dataset.done=1;const to=+n.dataset.to,from=+(n.dataset.from||0),t0=performance.now();
+  (function f(t){const p=Math.min(1,(t-t0)/1300),k=1-Math.pow(1-p,3);n.textContent=Math.round(from+(to-from)*k);if(p<1)requestAnimationFrame(f)})(t0)}
+ io.unobserve(e.target)}),{threshold:.25});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+document.querySelectorAll('#benefits li').forEach((li,i)=>{const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){setTimeout(()=>li.classList.add('in'),i*90);o.disconnect()}}),{threshold:.6});o.observe(li)});
+
+/* word-by-word statement */
+const stmt=document.getElementById('stmt');
+const words="Hiring is hard. Jetstream is constantly recruiting, so we already know who is available.".split(' ');
+const green=['Jetstream','constantly','recruiting,'];
+words.forEach((w,i)=>{const s=document.createElement('span');s.className='w'+(green.includes(w)?' g':'');s.textContent=w+' ';stmt.appendChild(s)});
+const ws=[...stmt.querySelectorAll('.w')],say=document.getElementById('say');
+function sayUpd(){if(MOB()||RM){ws.forEach(w=>w.classList.add('on'));return}
+ const r=say.getBoundingClientRect(),max=say.offsetHeight-innerHeight,p=Math.max(0,Math.min(1,-r.top/(max*.85)));
+ const k=Math.floor(p*ws.length+.0001);ws.forEach((w,i)=>w.classList.toggle('on',i<k))}
+
+/* pinned service rail */
+const rail=document.querySelector('.rail'),track=document.getElementById('track'),prog=document.getElementById('prog');
+function railUpd(){if(MOB()){track.style.transform='none';return}
+ const r=rail.getBoundingClientRect(),max=rail.offsetHeight-innerHeight,p=Math.max(0,Math.min(1,-r.top/max));
+ const dx=Math.max(0,track.scrollWidth-innerWidth+48);track.style.transform='translateX('+(-dx*p)+'px)';prog.style.width=(p*100)+'%'}
+
+/* video in a mask that opens to full screen */
+const mask=document.getElementById('mask'),box=document.getElementById('box'),cap=document.getElementById('cap');
+function maskUpd(){if(MOB())return;const r=mask.getBoundingClientRect(),max=mask.offsetHeight-innerHeight,p=Math.max(0,Math.min(1,-r.top/(max*.8)));
+ const k=1-Math.pow(1-p,2.2);box.style.width=(34+66*k)+'vw';box.style.height=(44+56*k)+'vh';cap.style.opacity=Math.max(0,(p-.6)/.3)}
+
+function all(){sayUpd();railUpd();maskUpd()}
+addEventListener('scroll',all,{passive:true});addEventListener('resize',all);all();
+
+/* pause videos off-screen */
+const vids=[...document.querySelectorAll('video')];
+const vo=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()),{threshold:.05});
+vids.forEach(v=>vo.observe(v));
+if(RM)vids.forEach(v=>v.pause());
+</script>
+</body>
+</html>
