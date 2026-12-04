@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Metrix Group: Concept</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+@font-face{font-family:'HK';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/HankenGrotesk-400.woff2) format('woff2')}
+@font-face{font-family:'HK';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/HankenGrotesk-500.woff2) format('woff2')}
+@font-face{font-family:'HK';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/HankenGrotesk-600.woff2) format('woff2')}
+:root{
+ --slate:#2d2d2b; --deep:#00537f; --cyan:#009fdf; --coral:#e8615d; --cream:#f2f1ec; --white:#fff;
+ --ink:#141d25; --body:#454f58; --muted:#6d777f; --line:#dedcd6;
+ --f:'HK',system-ui,-apple-system,'Segoe UI',sans-serif;
+ --util:44px; --nav:92px; --pad:clamp(20px,4.4vw,72px); --max:1500px;
+ --rad:72px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--f);color:var(--body);background:var(--white);font-size:17.5px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+h1,h2,h3,h4{font-weight:600;color:var(--ink);line-height:1.08;letter-spacing:-.016em}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.lab{font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+.pill{display:inline-flex;align-items:center;gap:11px;min-height:46px;padding:0 24px;border-radius:999px;font-weight:600;font-size:15px;transition:background .3s,color .3s,border-color .3s}
+.pill svg{width:14px;height:14px;transition:transform .35s cubic-bezier(.2,.75,.2,1)}
+.pill:hover svg{transform:translateX(4px)}
+.pill.cy{background:var(--cyan);color:#fff}.pill.cy:hover{background:var(--ink)}
+.pill.wh{background:#fff;color:var(--ink)}.pill.wh:hover{background:var(--cyan);color:#fff}
+.pill.ol{border:1.4px solid currentColor}.pill.ol:hover{background:#fff;color:var(--deep);border-color:#fff}
+.pill.ok{border:1.4px solid var(--ink);color:var(--ink)}.pill.ok:hover{background:var(--ink);color:#fff}
+
+/* utility bar */
+.util{height:var(--util);border-bottom:4px solid var(--coral);background:var(--slate);color:rgba(255,255,255,.76);font-size:13.5px;position:relative;z-index:70}
+.util .wrap{height:100%;display:flex;align-items:center;justify-content:flex-end;gap:26px}
+.util a{transition:color .25s}.util a:hover{color:#fff}
+.util .cta{border:1.2px solid var(--coral);color:var(--coral);border-radius:999px;padding:6px 18px}
+.util .cta:hover{background:var(--coral);color:#fff}
+.util i{display:block;width:1px;height:16px;background:rgba(255,255,255,.22)}
+
+/* nav */
+.nav{position:absolute;top:var(--util);left:0;right:0;height:var(--nav);z-index:60;transition:background .45s,box-shadow .45s,top .45s}
+.nav.fx{position:fixed;top:0;background:#fff;box-shadow:0 1px 0 var(--line)}
+.nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:28px}
+.nav .lw{display:block;width:196px;height:46px;position:relative;flex:none}
+.nav .lw img{position:absolute;inset:0;height:46px;width:auto;transition:opacity .35s}
+.nav .l-d{opacity:0}
+.nav.fx .l-d{opacity:1}.nav.fx .l-l{opacity:0}
+.links{display:flex;align-items:center;gap:clamp(18px,2.4vw,40px);font-size:16px;font-weight:500;color:#fff;transition:color .45s}
+.nav.fx .links{color:var(--ink)}
+.links a{position:relative;padding:10px 0}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:2px;background:var(--cyan);transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.2,.75,.2,1)}
+.links a:hover::after{transform:scaleX(1)}
+.burger{display:none;width:46px;height:46px;align-items:center;justify-content:center;color:#fff}
+.nav.fx .burger{color:var(--ink)}
+.burger i{display:block;width:26px;height:2px;background:currentColor;position:relative}
+.burger i::before,.burger i::after{content:"";position:absolute;left:0;width:26px;height:2px;background:currentColor}
+.burger i::before{top:-8px}.burger i::after{top:8px}
+
+/* hero */
+.hero{position:relative;background:var(--slate);overflow:hidden}
+.hero .med{position:absolute;inset:0}
+.hero video,.hero .med>img{width:100%;height:100%;object-fit:cover}
+.hero .med::after{content:"";position:absolute;inset:0;background:linear-gradient(97deg,rgba(14,22,28,.3) 0,rgba(14,22,28,.14) 40%,rgba(14,22,28,0) 66%,rgba(14,22,28,.22) 100%)}
+.hero .stage{position:relative;min-height:clamp(360px,50svh,540px);display:flex;align-items:flex-end;padding-top:calc(var(--nav) + 14px);padding-bottom:0}
+.hero .wrap{width:100%}
+.hero .stage{padding-bottom:0}
+.panel{position:relative;background:linear-gradient(170deg,rgba(4,78,98,.80),rgba(2,52,74,.86));color:#fff;border-top-right-radius:var(--rad);padding:clamp(34px,4vw,62px) clamp(30px,3.6vw,58px) clamp(38px,4.4vw,66px);width:clamp(360px,46vw,640px);max-width:100%;aspect-ratio:100/66;display:flex;flex-direction:column;justify-content:center;
+ clip-path:inset(0 0 100% 0);animation:wipe 1.05s .15s cubic-bezier(.19,.72,.18,1) forwards}
+.panel h1{color:#fff;font-size:clamp(29px,3.25vw,50px);line-height:1.12;letter-spacing:-.018em}
+.panel h1 .ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.panel h1 .ln>span{display:block;transform:translateY(108%);animation:up .95s cubic-bezier(.19,.72,.18,1) forwards}
+.panel h1 .ln:nth-child(2)>span{animation-delay:.08s}
+.panel h1 .ln:nth-child(3)>span{animation-delay:.16s}
+.panel .hr{height:1px;background:rgba(255,255,255,.72);width:100%;margin:clamp(26px,2.8vw,38px) 0 0;transform:scaleX(0);transform-origin:left;animation:draw .9s .7s cubic-bezier(.2,.75,.2,1) forwards}
+.hero .cred{position:absolute;right:var(--pad);bottom:14px;font-size:11px;letter-spacing:.04em;color:rgba(255,255,255,.58)}
+@keyframes wipe{to{clip-path:inset(0 0 0 0)}}
+@keyframes up{to{transform:none}}
+@keyframes draw{to{transform:scaleX(1)}}
+@keyframes fade{to{opacity:1}}
+
+/* statement row: colour block continues the panel column */
+.stmt{display:grid;grid-template-columns:calc(var(--pad) + clamp(360px,46vw,640px)) 1fr;align-items:stretch}
+.stmt .blk{background:var(--coral);color:#fff;margin-left:var(--pad);padding:clamp(30px,3.2vw,46px) clamp(30px,3.6vw,58px) clamp(48px,5.6vw,88px);aspect-ratio:100/62;display:flex;flex-direction:column;justify-content:flex-start}
+.stmt .blk .od{display:block;font-size:13px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.92);margin-bottom:clamp(22px,2.4vw,34px)}
+.stmt .blk h2{color:#fff;font-size:clamp(24px,2.3vw,38px);line-height:1.2;letter-spacing:-.014em;font-weight:600}
+.stmt .bod{padding:clamp(30px,3.2vw,46px) var(--pad) clamp(34px,4vw,62px) clamp(46px,5.4vw,104px);display:flex;flex-direction:column;justify-content:flex-start}
+
+.stmt .bod p{max-width:33em;font-size:clamp(16px,1.08vw,17.5px)}
+.stmt .bod p.lead{font-weight:600;color:var(--ink);font-size:clamp(17px,1.2vw,19.5px);line-height:1.45}
+.stmt .bod p+p{margin-top:16px}
+
+/* stats */
+.stats{background:var(--cream)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,36px);padding-top:clamp(40px,4.6vw,70px);padding-bottom:clamp(40px,4.6vw,70px)}
+.stats b{display:block;font-size:clamp(36px,4.2vw,68px);font-weight:600;color:var(--deep);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stats span{display:block;margin-top:10px;font-size:14.5px;color:var(--muted)}
+.stats .it{position:relative;padding-left:22px}
+.stats .it::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:2px;background:var(--line)}
+
+/* dark services block */
+.svc{background:var(--slate);color:rgba(255,255,255,.76);padding:clamp(66px,8vw,128px) 0 0}
+.svc-h{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(24px,5vw,80px);align-items:start}
+.svc h2{color:#fff;font-size:clamp(29px,3.4vw,54px);max-width:14em;margin-top:18px}
+.svc-h p{font-size:clamp(16.5px,1.1vw,18.5px);max-width:38em;margin-top:18px}
+.film{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(8px,1vw,16px);margin-top:clamp(40px,5vw,78px)}
+.tile{position:relative;display:block;overflow:hidden;aspect-ratio:3/4;background:#111}
+.tile img{width:100%;height:100%;object-fit:cover;filter:saturate(.72) brightness(.72);transition:transform 1s cubic-bezier(.2,.75,.2,1),filter .6s}
+.tile:hover img{transform:scale(1.07);filter:saturate(1) brightness(.84)}
+.tile span{position:absolute;left:0;right:0;bottom:0;padding:18px 20px;color:#fff;font-weight:600;font-size:15.5px;background:linear-gradient(0deg,rgba(12,18,23,.88),transparent)}
+.tile::after{content:"";position:absolute;left:20px;bottom:46px;width:0;height:2px;background:var(--cyan);transition:width .45s cubic-bezier(.2,.75,.2,1)}
+.tile:hover::after{width:38px}
+
+/* who we serve: full-width deep block */
+.serve{background:var(--deep);color:#fff;padding:clamp(66px,8vw,128px) 0}
+.serve-h{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.serve h2{color:#fff;font-size:clamp(29px,3.4vw,54px);max-width:15em;margin-top:16px}
+.serve .cols{margin-top:clamp(38px,4.6vw,70px);display:grid;grid-template-columns:repeat(3,1fr);gap:0 clamp(24px,4vw,70px)}
+.serve .cols a{display:block;padding:17px 0;border-top:1px solid rgba(255,255,255,.22);font-size:clamp(17px,1.3vw,21px);font-weight:500;color:#fff;position:relative;transition:padding-left .4s cubic-bezier(.2,.75,.2,1)}
+.serve .cols a::after{content:"";position:absolute;left:0;top:-1px;height:1px;width:0;background:var(--cyan);transition:width .5s cubic-bezier(.2,.75,.2,1)}
+.serve .cols a:hover{padding-left:12px}
+.serve .cols a:hover::after{width:100%}
+.serve .cols a em{display:block;font-style:normal;font-size:14px;color:rgba(255,255,255,.62);margin-top:3px;font-weight:400}
+
+/* people */
+.ppl{padding:clamp(66px,8vw,128px) 0;background:var(--cream)}
+.ppl-h{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,5vw,80px);align-items:end}
+.ppl h2{font-size:clamp(29px,3.4vw,54px);max-width:12em;margin-top:16px}
+.ppl-h p{max-width:27em}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(13px,1.6vw,26px);margin-top:clamp(34px,4.2vw,62px)}
+.pr{display:block}
+.pr .po{display:block;aspect-ratio:1;overflow:hidden;background:#e4e2db}
+.pr img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.02);transition:filter .55s,transform .9s cubic-bezier(.2,.75,.2,1)}
+.pr:hover img{filter:none;transform:scale(1.045)}
+.pr .pn{display:block;margin-top:13px;font-weight:600;font-size:16.5px;color:var(--ink);line-height:1.22}
+.pr .pc{display:block;margin-top:2px;font-size:12.5px;color:var(--muted)}
+.more{margin-top:clamp(30px,3.6vw,52px);padding-top:clamp(24px,2.8vw,38px);border-top:1px solid var(--line);display:flex;align-items:center;gap:24px;flex-wrap:wrap;justify-content:space-between}
+.more p{font-size:clamp(18px,1.5vw,24px);font-weight:600;color:var(--ink)}
+.team{display:grid;grid-template-rows:0fr;transition:grid-template-rows .75s cubic-bezier(.2,.75,.2,1)}
+.team.op{grid-template-rows:1fr}
+.team>div{overflow:hidden}
+.team .grid{grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(9px,1.1vw,16px)}
+.team .pr .pn{font-size:14px;margin-top:9px}.team .pr .pc{font-size:11px}
+
+/* news */
+.nw{padding:clamp(66px,8vw,128px) 0}
+.nw-h{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.nw h2{font-size:clamp(29px,3.4vw,54px);margin-top:16px}
+.cards{margin-top:clamp(34px,4.2vw,62px);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.4vw,38px)}
+.card{display:block;border-bottom:3px solid transparent;transition:border-color .35s}
+.card .im{aspect-ratio:16/10;overflow:hidden;background:#e9e7e1}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.75,.2,1)}
+.card:hover img{transform:scale(1.05)}
+.card:hover{border-color:var(--cyan)}
+.card .mt{display:flex;align-items:center;gap:10px;margin-top:18px;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);font-weight:600}
+.card h3{margin-top:11px;font-size:clamp(18.5px,1.4vw,23px);line-height:1.26}
+.card p{margin-top:10px;font-size:15.5px;color:var(--muted)}
+.card time{display:block;margin-top:13px;font-size:13.5px;color:var(--muted)}
+
+/* join */
+.join{position:relative;background:var(--slate);overflow:hidden}
+.join .med{position:absolute;inset:0}
+.join .med img{width:100%;height:100%;object-fit:cover;filter:saturate(.82) brightness(.76)}
+.join .stage{position:relative;min-height:clamp(520px,74svh,760px);display:flex;align-items:center;padding:clamp(50px,6vw,90px) 0}
+.jp{background:linear-gradient(170deg,rgba(4,78,98,.82),rgba(2,52,74,.88));color:#fff;border-top-right-radius:var(--rad);padding:clamp(32px,3.6vw,56px) clamp(28px,3.2vw,52px);max-width:clamp(360px,44vw,620px)}
+.jp h2{color:#fff;font-size:clamp(27px,3vw,46px)}
+.jp p{margin-top:18px;color:rgba(255,255,255,.84);max-width:34em}
+.jp .rl{margin-top:26px;padding-top:22px;border-top:1px solid rgba(255,255,255,.26)}
+.jp .rl h3{color:#fff;font-size:clamp(19px,1.5vw,24px)}
+.jp .rl .m{margin-top:6px;font-size:14.5px;color:rgba(255,255,255,.66)}
+.jp .acts{margin-top:24px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+
+/* ready */
+.rdy{background:var(--cyan);color:#fff}
+.rdy .wrap{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;padding-top:clamp(42px,5vw,78px);padding-bottom:clamp(42px,5vw,78px)}
+.rdy h2{color:#fff;font-size:clamp(26px,2.9vw,44px)}
+.rdy p{color:rgba(255,255,255,.9);margin-top:10px;max-width:34em}
+
+/* footer */
+footer{background:var(--slate);color:rgba(255,255,255,.66);padding:clamp(54px,6.4vw,96px) 0 30px;font-size:15.5px;position:relative;overflow:hidden}
+.ft{display:grid;grid-template-columns:minmax(0,5fr) repeat(3,minmax(0,2fr));gap:clamp(24px,4vw,60px);position:relative;z-index:2}
+footer img{height:46px;width:auto}
+footer h4{font-size:13.5px;letter-spacing:.12em;text-transform:uppercase;color:#fff;margin-bottom:15px;font-weight:600}
+footer ul{list-style:none}footer li{padding:4px 0}
+footer a:hover{color:var(--cyan)}
+footer .sg{margin-top:20px;max-width:21em;color:rgba(255,255,255,.6)}
+.ghost{position:absolute;left:var(--pad);bottom:-3.4vw;font-size:clamp(120px,19vw,300px);font-weight:600;letter-spacing:-.04em;color:rgba(255,255,255,.035);line-height:.8;pointer-events:none;z-index:1;white-space:nowrap}
+.lg{margin-top:clamp(36px,4.4vw,66px);padding-top:20px;border-top:1px solid rgba(255,255,255,.14);font-size:13px;color:rgba(255,255,255,.46);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;position:relative;z-index:2}
+
+/* reveal */
+.rv{opacity:0;translate:0 26px;transition:opacity .9s ease,translate .9s cubic-bezier(.2,.75,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;translate:0 0}
+.sl{opacity:0;translate:-34px 0;transition:opacity .9s ease,translate .95s cubic-bezier(.2,.75,.2,1)}
+.sl.in{opacity:1;translate:0 0}
+
+@media (max-width:1180px){
+ .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .team .grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .film{grid-template-columns:repeat(3,1fr)}
+ .serve .cols{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:900px){
+ :root{--nav:74px;--rad:46px}
+ .util .wrap{gap:16px;font-size:12.5px}.util .sep{display:none}
+ .links{display:none}.burger{display:flex}
+ .nav .lw{width:160px;height:38px}.nav .lw img{height:38px}
+ .stmt{grid-template-columns:1fr}
+ .stmt .blk{margin-left:0;padding-left:var(--pad);padding-right:var(--pad);max-width:none;aspect-ratio:auto}
+ .panel{aspect-ratio:auto;width:100%}
+ .panel{max-width:none}
+ .stats .wrap{grid-template-columns:repeat(2,1fr);row-gap:28px}
+ .svc-h,.ppl-h{grid-template-columns:1fr}
+ .cards{grid-template-columns:1fr}
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .team .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .ft{grid-template-columns:1fr 1fr}.ft>:first-child{grid-column:1/-1}
+ .jp{max-width:none}
+ .film{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:560px){
+ body{font-size:16.5px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .team .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .team .pr .pc{display:none}
+ .serve .cols{grid-template-columns:1fr}
+ .hero .med::after{background:linear-gradient(0deg,rgba(14,22,28,.6),rgba(14,22,28,.2))}
+}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .panel{clip-path:none}
+ .panel h1 .ln>span{transform:none}
+ .panel .hr{transform:scaleX(1)}
+  .rv,.sl{opacity:1;translate:0 0}
+}
+</style>
+</head>
+<body>
+
+<div class="util">
+ <div class="wrap">
+  <a href="#">Client payments</a><i class="sep"></i>
+  <a href="#">Send a secure file</a><i class="sep"></i>
+  <a href="#offices">Offices</a>
+  <a class="cta" href="#ready">Contact us</a>
+ </div>
+</div>
+
+<header class="nav" id="nav">
+ <div class="wrap">
+  <a class="lw" href="#top" aria-label="Metrix Group home">
+   <img class="l-l" src="img/logo-white.png" alt="Metrix Group LLP">
+   <img class="l-d" src="img/logo.png" alt="">
+  </a>
+  <nav class="links" aria-label="Primary">
+   <a href="#serve">Who we serve</a>
+   <a href="#services">Services</a>
+   <a href="#people">People</a>
+   <a href="#news">Insights</a>
+   <a href="#careers">Careers</a>
+  </nav>
+  <button class="burger" aria-label="Menu"><i></i></button>
+ </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+ <div class="med">
+  <video id="hv" autoplay muted loop playsinline preload="auto" poster="img/hero-poster.jpg">
+   <source src="img/hero.mp4" type="video/mp4">
+  </video>
+ </div>
+ <div class="stage">
+  <div class="wrap">
+   <div class="panel">
+    <h1><span class="ln"><span>Ensuring financial</span></span><span class="ln"><span>peace of mind for our</span></span><span class="ln"><span>clients since 1962</span></span></h1>
+    <div class="hr"></div>
+   </div>
+  </div>
+ </div>
+ <span class="cred">Placeholder footage</span>
+</section>
+
+<section class="stmt">
+ <div class="blk sl">
+  <span class="od">Our Difference</span>
+  <h2>At Metrix Group, we audit the organizations this province runs on &mdash; and advise the families and businesses behind them.</h2>
+ </div>
+ <div class="bod rv">
+  <p class="lead">Proudly serving Alberta&rsquo;s credit unions, municipalities, school boards and family businesses with integrity, clarity and hard work since 1962.</p>
+  <p>Our partners deliberated long and hard over a name that would represent our identity: <strong>metrics</strong>, for the standard of measurement we hold ourselves to, and <strong>x</strong>, the unknown we solve for and the symbol of multiplication &mdash; our clients&rsquo; growth, and our own.</p>
+  <p>Today that work is carried out by more than a hundred people and ten partners, from six offices across the province. The partner you meet in the first conversation is the one who presents the findings to your board.</p>
+ </div>
+</section>
+
+<section class="stats">
+ <div class="wrap">
+  <div class="it rv"><b data-cu="1962" data-plain="1">1962</b><span>Founded in Alberta</span></div>
+  <div class="it rv" style="--d:.07s"><b data-cu="6">0</b><span>Offices across the province</span></div>
+  <div class="it rv" style="--d:.14s"><b data-cu="10">0</b><span>Partners signing the opinion</span></div>
+  <div class="it rv" style="--d:.21s"><b data-cu="100" data-suffix="+">0</b><span>People in the firm</span></div>
+ </div>
+</section>
+
+<section class="svc" id="services">
+ <div class="wrap">
+  <div class="svc-h">
+   <div class="rv"><span class="lab">Services</span>
+    <h2>Seven service lines, delivered by the partner who signs the opinion</h2></div>
+   <p class="rv" style="--d:.08s">Audit and assurance, accounting, tax, estates and trusts, advisory, wealth and practitioner succession. The same partner you meet in the first conversation is the one presenting findings to your board.</p>
+  </div>
+  <div class="film">
+   <a class="tile rv" href="#"><img src="img/meeting.jpg" alt="" loading="lazy"><span>Audit and assurance</span></a>
+   <a class="tile rv" style="--d:.06s" href="#"><img src="img/desk.jpg" alt="" loading="lazy"><span>Accounting</span></a>
+   <a class="tile rv" style="--d:.12s" href="#"><img src="img/signing.jpg" alt="" loading="lazy"><span>Tax planning</span></a>
+   <a class="tile rv" style="--d:.18s" href="#"><img src="img/seminar.jpg" alt="" loading="lazy"><span>Advisory</span></a>
+   <a class="tile rv" style="--d:.24s" href="#"><img src="img/team.jpg" alt="" loading="lazy"><span>Wealth</span></a>
+  </div>
+ </div>
+</section>
+
+<section class="serve" id="serve">
+ <div class="wrap">
+  <div class="serve-h">
+   <div class="rv"><span class="lab" style="color:#8fd4f3">Who we serve</span>
+    <h2>Public money, member money and family money each carry a duty to be counted properly</h2></div>
+   <a class="pill ol rv" style="--d:.08s" href="#services">All services <svg viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 6h13M9 1l5 5-5 5"/></svg></a>
+  </div>
+  <div class="cols">
+   <a href="#" class="rv">Credit unions<em>Audits, control reviews, regulatory reporting</em></a>
+   <a href="#" class="rv" style="--d:.05s">Municipalities<em>Council reporting, asset retirement obligations</em></a>
+   <a href="#" class="rv" style="--d:.1s">School boards<em>Assurance for publicly funded divisions</em></a>
+   <a href="#" class="rv" style="--d:.05s">Rural gas co-operatives<em>Audit, bookkeeping and advisory</em></a>
+   <a href="#" class="rv" style="--d:.1s">Non-profits and charities<em>Audits and charitable returns</em></a>
+   <a href="#" class="rv" style="--d:.15s">Agriculture<em>Owner-managed accounting, tax and succession</em></a>
+   <a href="#" class="rv" style="--d:.1s">Manufacturing<em>Valuations, process and performance reporting</em></a>
+   <a href="#" class="rv" style="--d:.15s">Technology<em>Structure, tax planning and growth advisory</em></a>
+   <a href="#" class="rv" style="--d:.2s">Private clients<em>Estates, trusts and wealth advisory</em></a>
+  </div>
+ </div>
+</section>
+
+<section class="ppl" id="people">
+ <div class="wrap">
+  <div class="ppl-h">
+   <div class="rv"><span class="lab">Our people</span>
+    <h2>Ten partners, and the professionals behind them</h2></div>
+   <p class="rv" style="--d:.08s">Leadership, expertise and mentorship. Every engagement is led by a partner and staffed by people who stay.</p>
+  </div>
+  <div class="grid">
+   <a class="pr rv" style="--d:0.00s" href="#people"><span class="po"><img src="img/people/michael-epp.jpg" alt="Michael Epp" loading="lazy"></span><span class="pn">Michael Epp</span><span class="pc">CPA, CA, CMA</span></a>
+   <a class="pr rv" style="--d:0.05s" href="#people"><span class="po"><img src="img/people/wayne-dumont.jpg" alt="Wayne Dumont" loading="lazy"></span><span class="pn">Wayne Dumont</span><span class="pc">CPA, CA</span></a>
+   <a class="pr rv" style="--d:0.10s" href="#people"><span class="po"><img src="img/people/phil-dirks.jpg" alt="Phil Dirks" loading="lazy"></span><span class="pn">Phil Dirks</span><span class="pc">CPA, CA</span></a>
+   <a class="pr rv" style="--d:0.15s" href="#people"><span class="po"><img src="img/people/curtis-friesen.jpg" alt="Curtis Friesen" loading="lazy"></span><span class="pn">Curtis Friesen</span><span class="pc">CPA, CA</span></a>
+   <a class="pr rv" style="--d:0.20s" href="#people"><span class="po"><img src="img/people/ron-aquin.jpg" alt="Ron Aquin" loading="lazy"></span><span class="pn">Ron Aquin</span><span class="pc">CPA, CA, CMA, CFP</span></a>
+   <a class="pr rv" style="--d:0.00s" href="#people"><span class="po"><img src="img/people/trevor-dodd.jpg" alt="Trevor Dodd" loading="lazy"></span><span class="pn">Trevor Dodd</span><span class="pc">CPA, CA</span></a>
+   <a class="pr rv" style="--d:0.05s" href="#people"><span class="po"><img src="img/people/terry-st-laurent.jpg" alt="Terry St. Laurent" loading="lazy"></span><span class="pn">Terry St. Laurent</span><span class="pc">CPA, CGA, CA</span></a>
+   <a class="pr rv" style="--d:0.10s" href="#people"><span class="po"><img src="img/people/jeff-alliston.jpg" alt="Jeff Alliston" loading="lazy"></span><span class="pn">Jeff Alliston</span><span class="pc">CPA, CA</span></a>
+   <a class="pr rv" style="--d:0.15s" href="#people"><span class="po"><img src="img/people/noel-chin.jpg" alt="Noel Chin" loading="lazy"></span><span class="pn">Noel Chin</span><span class="pc">CPA, CA</span></a>
+   <a class="pr rv" style="--d:0.20s" href="#people"><span class="po"><img src="img/people/mark-gerlinsky.jpg" alt="Mark Gerlinsky" loading="lazy"></span><span class="pn">Mark Gerlinsky</span><span class="pc">CPA, CGA</span></a>
+  </div>
+  <div class="more rv">
+   <p>And 28 more professionals across six offices</p>
+   <button class="pill ok" id="teamBtn" aria-expanded="false">Meet the team <svg viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 6h13M9 1l5 5-5 5"/></svg></button>
+  </div>
+  <div class="team" id="team"><div><div class="grid">
+   <a class="pr rv" style="--d:0.00s" href="#people"><span class="po"><img src="img/people/malak-ajaj.jpg" alt="Malak Ajaj" loading="lazy"></span><span class="pn">Malak Ajaj</span><span class="pc">Human Resources Manager</span></a>
+   <a class="pr rv" style="--d:0.04s" href="#people"><span class="po"><img src="img/people/devon-aquin.jpg" alt="Devon Aquin" loading="lazy"></span><span class="pn">Devon Aquin</span><span class="pc">CPA</span></a>
+   <a class="pr rv" style="--d:0.07s" href="#people"><span class="po"><img src="img/people/tara-cameron.jpg" alt="Tara Cameron" loading="lazy"></span><span class="pn">Tara Cameron</span><span class="pc">CPA</span></a>
+   <a class="pr rv" style="--d:0.11s" href="#people"><span class="po"><img src="img/people/danielle-chretien.jpg" alt="Danielle Chretien" loading="lazy"></span><span class="pn">Danielle Chretien</span><span class="pc">CPA</span></a>
+   <a class="pr rv" style="--d:0.14s" href="#people"><span class="po"><img src="img/people/hannah-graham.jpg" alt="Hannah Graham" loading="lazy"></span><span class="pn">Hannah Graham</span><span class="pc">CPA</span></a>
+   <a class="pr rv" style="--d:0.18s" href="#people"><span class="po"><img src="img/people/connor-gross.jpg" alt="Connor Gross" loading="lazy"></span><span class="pn">Connor Gross</span><span class="pc">CPA</span></a>
+   <a class="pr rv" style="--d:0.21s" href="#people"><span class="po"><img src="img/people/brandon-hart.jpg" alt="Brandon Hart" loading="lazy"></span><span class="pn">Brandon Hart</span><span class="pc">IT Manager</span></a>
+   <a class="pr rv" style="--d:0.00s" href="#people"><span class="po"><img src="img/people/julia-jackson.jpg" alt="Julia Jackson" loading="lazy"></span><span class="pn">Julia Jackson</span><span class="pc">CPA, CMA</span></a>
+   <a class="pr rv" style="--d:0.04s" href="#people"><span class="po"><img src="img/people/brad-krysa.jpg" alt="Brad Krysa" loading="lazy"></span><span class="pn">Brad Krysa</span><span class="pc">CPA</span></a>
+   <a class="pr rv" style="--d:0.07s" href="#people"><span class="po"><img src="img/people/melina-lefebvre.jpg" alt="Melina Lefebvre" loading="lazy"></span><span class="pn">Melina Lefebvre</span><span class="pc">CPA</span></a>
+   <a class="pr rv" style="--d:0.11s" href="#people"><span class="po"><img src="img/people/amanda-malayko.jpg" alt="Amanda Malayko" loading="lazy"></span><span class="pn">Amanda Malayko</span><span class="pc">CPA</span></a>
+   <a class="pr rv" style="--d:0.14s" href="#people"><span class="po"><img src="img/people/donalda-mccormick.jpg" alt="Donalda McCormick" loading="lazy"></span><span class="pn">Donalda McCormick</span><span class="pc">CPA, CMA</span></a>
+   <a class="pr rv" style="--d:0.18s" href="#people"><span class="po"><img src="img/people/clare-mccourt.jpg" alt="Clare McCourt" loading="lazy"></span><span class="pn">Clare McCourt</span><span class="pc">CPA</span></a>
+   <a class="pr rv" style="--d:0.21s" href="#people"><span class="po"><img src="img/people/stephanie-mitty.jpg" alt="Stephanie Mitty" loading="lazy"></span><span class="pn">Stephanie Mitty</span><span class="pc">CPA, CA</span></a>
+   <a class="pr rv" style="--d:0.00s" href="#people"><span class="po"><img src="img/people/danny-on.jpg" alt="Danny On" loading="lazy"></span><span class="pn">Danny On</span><span class="pc">CPA</span></a>
+   <a class="pr rv" style="--d:0.04s" href="#people"><span class="po"><img src="img/people/dallyn-peters.jpg" alt="Dallyn Peters" loading="lazy"></span><span class="pn">Dallyn Peters</span><span class="pc">CPA</span></a>
+   <a class="pr rv" style="--d:0.07s" href="#people"><span class="po"><img src="img/people/craig-poeter.jpg" alt="Craig Poeter" loading="lazy"></span><span class="pn">Craig Poeter</span><span class="pc">CPA</span></a>
+   <a class="pr rv" style="--d:0.11s" href="#people"><span class="po"><img src="img/people/stephanie-porter.jpg" alt="Stephanie Porter" loading="lazy"></span><span class="pn">Stephanie Porter</span><span class="pc">CPA, CA</span></a>
+   <a class="pr rv" style="--d:0.14s" href="#people"><span class="po"><img src="img/people/isabelle-prud-homme.jpg" alt="Isabelle Prud'Homme" loading="lazy"></span><span class="pn">Isabelle Prud'Homme</span><span class="pc">CPA</span></a>
+   <a class="pr rv" style="--d:0.18s" href="#people"><span class="po"><img src="img/people/nichia-roque.jpg" alt="Nichia Roque" loading="lazy"></span><span class="pn">Nichia Roque</span><span class="pc">CPA</span></a>
+   <a class="pr rv" style="--d:0.21s" href="#people"><span class="po"><img src="img/people/katherine-seddon.jpg" alt="Katherine Seddon" loading="lazy"></span><span class="pn">Katherine Seddon</span><span class="pc">CPA, CGA</span></a>
+   <a class="pr rv" style="--d:0.00s" href="#people"><span class="po"><img src="img/people/dylen-starman.jpg" alt="Dylen Starman" loading="lazy"></span><span class="pn">Dylen Starman</span><span class="pc">CPA</span></a>
+   <a class="pr rv" style="--d:0.04s" href="#people"><span class="po"><img src="img/people/dianne-unrau.jpg" alt="Dianne Unrau" loading="lazy"></span><span class="pn">Dianne Unrau</span><span class="pc">CPA, CA</span></a>
+   <a class="pr rv" style="--d:0.07s" href="#people"><span class="po"><img src="img/people/candice-waitt.jpg" alt="Candice Waitt" loading="lazy"></span><span class="pn">Candice Waitt</span><span class="pc">CPA, CGA</span></a>
+   <a class="pr rv" style="--d:0.11s" href="#people"><span class="po"><img src="img/people/stephen-webber.jpg" alt="Stephen Webber" loading="lazy"></span><span class="pn">Stephen Webber</span><span class="pc">CPA</span></a>
+   <a class="pr rv" style="--d:0.14s" href="#people"><span class="po"><img src="img/people/dayle-weslosky.jpg" alt="Dayle Weslosky" loading="lazy"></span><span class="pn">Dayle Weslosky</span><span class="pc">CPA</span></a>
+   <a class="pr rv" style="--d:0.18s" href="#people"><span class="po"><img src="img/people/weiyi-zhang.jpg" alt="Weiyi Zhang" loading="lazy"></span><span class="pn">Weiyi Zhang</span><span class="pc">CPA</span></a>
+   <a class="pr rv" style="--d:0.21s" href="#people"><span class="po"><img src="img/people/richard-zhao.jpg" alt="Richard Zhao" loading="lazy"></span><span class="pn">Richard Zhao</span><span class="pc">CPA, CA</span></a>
+  </div></div></div>
+ </div>
+</section>
+
+<section class="nw" id="news">
+ <div class="wrap">
+  <div class="nw-h">
+   <div class="rv"><span class="lab">Insights</span><h2>News and advice</h2></div>
+   <a class="pill ok rv" style="--d:.08s" href="#">All insights <svg viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 6h13M9 1l5 5-5 5"/></svg></a>
+  </div>
+  <div class="cards">
+   <a class="card rv" href="#"><div class="im"><img src="img/desk2.jpg" alt="" loading="lazy"></div>
+    <div class="mt">Article</div><h3>CRA business mail is going digital</h3>
+    <p>Most business correspondence moves to digital delivery through My Business Account.</p><time datetime="2025-04-02">April 2, 2025</time></a>
+   <a class="card rv" style="--d:.08s" href="#"><div class="im"><img src="img/hero.jpg" alt="" loading="lazy"></div>
+    <div class="mt">Article</div><h3>Should you incorporate your business?</h3>
+    <p>The pros and cons of the primary business structures, and what each means for tax and liability.</p><time datetime="2024-07-24">July 24, 2024</time></a>
+   <a class="card rv" style="--d:.16s" href="#"><div class="im"><img src="img/seminar.jpg" alt="" loading="lazy"></div>
+    <div class="mt">Municipal</div><h3>Tips to prepare your municipality for the audit</h3>
+    <p>Preparation that makes year-end something your team no longer dreads.</p><time datetime="2023-01-01">2023</time></a>
+  </div>
+ </div>
+</section>
+
+<section class="join" id="careers">
+ <div class="med"><img src="img/hallway.jpg" alt="" loading="lazy"></div>
+ <div class="stage">
+  <div class="wrap">
+   <div class="jp sl">
+    <h2>Join Metrix</h2>
+    <p>We look for people who are talented and community-spirited, inside and outside the walls of our offices. We invest in leadership development, coaching and mentorship &mdash; and Fridays off in July, August and September.</p>
+    <div class="rl">
+     <h3>Audit Manager</h3>
+     <div class="m">Edmonton &middot; Full time &middot; 5+ years public accounting &middot; CPA</div>
+     <div class="acts">
+      <a class="pill cy" href="mailto:hr@metrixgroup.ca?subject=Audit%20Manager">Apply now <svg viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 6h13M9 1l5 5-5 5"/></svg></a>
+      <a class="pill ol" href="#">All openings</a>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="rdy" id="ready">
+ <div class="wrap">
+  <div class="rv"><h2>Ready for the next step?</h2>
+   <p>Tell us about your organization and we will put you with the partner who knows your sector.</p></div>
+  <a class="pill wh rv" style="--d:.08s" href="#">Let&rsquo;s talk <svg viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 6h13M9 1l5 5-5 5"/></svg></a>
+ </div>
+</section>
+
+</main>
+
+<footer id="offices">
+ <div class="wrap">
+  <div class="ft">
+   <div><img src="img/logo-white.png" alt="Metrix Group LLP"><p class="sg">Integrity, Clarity, Hard Work. Chartered Professional Accountants serving Alberta since 1962.</p></div>
+   <div><h4>Offices</h4><ul>
+    <li><a href="tel:7804899606">Edmonton &middot; 780.489.9606</a></li>
+    <li><a href="tel:7808757433">Lloydminster &middot; 780.875.7433</a></li>
+    <li><a href="tel:7807783091">Whitecourt &middot; 780.778.3091</a></li>
+    <li><a href="#">Fort Saskatchewan</a></li>
+    <li><a href="#">Evansburg</a></li>
+    <li><a href="#">Fox Creek</a></li></ul></div>
+   <div><h4>Firm</h4><ul><li><a href="#services">Services</a></li><li><a href="#serve">Who we serve</a></li><li><a href="#people">People</a></li><li><a href="#careers">Careers</a></li><li><a href="#news">Insights</a></li></ul></div>
+   <div><h4>Clients</h4><ul><li><a href="#">Client payments</a></li><li><a href="#">Send a secure file</a></li><li><a href="#">Important dates</a></li><li><a href="#">Tax rates and calculators</a></li></ul></div>
+  </div>
+  <div class="lg"><span>Metrix Group LLP, Chartered Professional Accountants</span><span>Design concept</span></div>
+ </div>
+ <div class="ghost" id="ghost">Metrix</div>
+</footer>
+
+
+
+<script>
+(function(){
+ var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ var $=function(s,r){return (r||document).querySelector(s)};
+ var $$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+ var cl=function(v,a,b){return Math.max(a,Math.min(b,v))};
+ var ez=function(t){return 1-Math.pow(1-t,3)};
+
+ /* sticky nav after hero */
+ var nav=$('#nav'), hero=$('.hero'), util=$('.util');
+ function navU(){
+  var past = scrollY > hero.offsetHeight - 80;
+  nav.classList.toggle('fx', past);
+ }
+
+ /* reveals */
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.14,rootMargin:'0px 0px -6% 0px'});
+ $$('.rv,.sl').forEach(function(el){io.observe(el)});
+
+ /* count-up */
+ var cio=new IntersectionObserver(function(es){es.forEach(function(e){
+   if(!e.isIntersecting) return; cio.unobserve(e.target);
+   var el=e.target, to=parseInt(el.dataset.cu,10), sfx=el.dataset.suffix||'';
+   if(rm||el.dataset.plain){el.textContent=to+sfx;return}
+   var t0=performance.now(), d=1200;
+   (function st(t){var p=cl((t-t0)/d,0,1); el.textContent=Math.round(ez(p)*to)+(p===1?sfx:''); if(p<1)requestAnimationFrame(st)})(t0);
+ })},{threshold:.6});
+ $$('[data-cu]').forEach(function(el){cio.observe(el)});
+
+ /* team wall */
+ var tb=$('#teamBtn'), tw=$('#team');
+ tb.addEventListener('click',function(){
+  var o=!tw.classList.contains('op'); tw.classList.toggle('op',o);
+  tb.setAttribute('aria-expanded',o);
+  tb.childNodes[0].nodeValue = o?'Hide the team ':'Meet the team ';
+ });
+
+ /* hero video pause offscreen */
+
+ /* hero video pauses offscreen */
+ var hv=$('#hv');
+ if(hv){new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?hv.play().catch(function(){}):hv.pause()})},{threshold:.04}).observe(hero); if(rm)hv.pause()}
+
+ /* footer ghost drift */
+ var gh=$('#ghost'), ft=$('footer');
+ function ghU(){
+  if(rm||!gh) return;
+  var r=ft.getBoundingClientRect();
+  if(r.top>innerHeight||r.bottom<0) return;
+  var p=cl((innerHeight-r.top)/(innerHeight+r.height),0,1);
+  gh.style.transform='translateX('+((p-.5)*-70)+'px)';
+ }
+
+ var tick=false;
+ function onS(){navU(); if(!tick){tick=true;requestAnimationFrame(function(){ghU();tick=false})}}
+ addEventListener('scroll',onS,{passive:true}); addEventListener('resize',onS); onS();
+
+ $$('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){
+  var id=a.getAttribute('href'); if(id.length<2) return; var t=$(id); if(!t) return;
+  e.preventDefault(); scrollTo({top:t.getBoundingClientRect().top+scrollY-70,behavior:rm?'auto':'smooth'});
+ })});
+})();
+</script>
+</body>
+</html>
