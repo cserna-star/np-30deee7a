@@ -26,23 +26,26 @@
     // height above the horizon: 0 at the ridge, 1 at the top. Clouds overhead move more than clouds on the horizon.
     float hgt = clamp((0.62 - uv.y) / 0.62, 0., 1.);
     float t = uT;
-    float drift = 0.05 * sin(t*0.052) * hgt + 0.012 * t * 0.02 * hgt;
-    vec2 q = vec2(uv.x * 3.2, uv.y * 5.0);
-    vec2 flow = vec2(fbm(q + vec2(t*0.020, 0.)), fbm(q + vec2(4.3, 1.7) + vec2(0., t*0.016))) - 0.5;
-    vec2 suv = uv + vec2(drift, 0.) + flow * 0.05 * hgt;
-    suv.x = clamp(suv.x, 0.002, 0.998);
+    float drift = 0.12 * sin(t*0.085) * hgt;
+    vec2 q = vec2(uv.x * 3.0, uv.y * 4.5);
+    vec2 flow = vec2(fbm(q + vec2(t*0.075, 0.)), fbm(q + vec2(4.3, 1.7) + vec2(0., t*0.05))) - 0.5;
+    vec2 suv = uv + vec2(drift, 0.) + flow * 0.13 * hgt;
     vec3 skyc = texture(uSky, suv).rgb;
     vec3 col = mix(base, skyc, m);
-    // thin wisps that travel at their own speed and catch the low sun
-    float w1 = fbm(vec2(uv.x*2.4 - t*0.016, uv.y*7.0 + t*0.004));
-    float w2 = fbm(vec2(uv.x*4.6 - t*0.031, uv.y*11.0));
-    float wisp = smoothstep(.52, .86, w1) * .55 + smoothstep(.55, .9, w2) * .35;
-    float band = smoothstep(0.62, 0.30, uv.y) * smoothstep(0.0, 0.10, uv.y + 0.02);
-    vec3 warm = vec3(1.0, .76, .46);
-    col += warm * wisp * band * m * 0.17;
+    // cloud banks: drift left to right at different speeds, lit warm on one side and shaded on the other
+    float band = smoothstep(0.60, 0.22, uv.y) * smoothstep(-0.02, 0.10, uv.y);
+    float c1 = fbm(vec2(uv.x*2.2 - t*0.045, uv.y*6.0 + t*0.006));
+    float c2 = fbm(vec2(uv.x*3.8 - t*0.085, uv.y*9.0 + 3.1));
+    float d1 = smoothstep(.46, .74, c1), d2 = smoothstep(.50, .78, c2);
+    float lit = fbm(vec2(uv.x*2.2 - t*0.045 + 0.02, uv.y*6.0 + t*0.006 - 0.02));
+    float edge = clamp((c1 - lit) * 7. + .5, 0., 1.);
+    vec3 warm = vec3(1.0, .74, .42), shade = vec3(.20, .22, .28);
+    vec3 cc = mix(shade, warm, edge);
+    col = mix(col, cc, d1 * band * m * 0.42);
+    col = mix(col, vec3(1.0,.80,.56), d2 * band * m * 0.20);
     // breathing light shafts
     float shaft = fbm(vec2(uv.x*7. + t*0.01, uv.y*1.2)) ;
-    col *= 1. + m * (shaft - .5) * 0.10 * (0.6 + 0.4*sin(t*0.4));
+    col *= 1. + m * (shaft - .5) * 0.16 * (0.6 + 0.4*sin(t*0.5));
     o = vec4(col, 1.);
   }`;
   function sh(type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { console.warn(gl.getShaderInfoLog(s)); return null } return s; }
@@ -62,7 +65,7 @@
       gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, unit === 1 ? gl.MIRRORED_REPEAT : gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
       gl.uniform1i(U(name), unit); if (cb) cb(im); if (++loaded === 3) start();
     }; im.src = url;
   }
